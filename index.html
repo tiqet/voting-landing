@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Český elektronický volební systém - Digitální demokracie budoucnosti</title>
+    <meta name="description" content="Moderní, kryptograficky zabezpečený volební systém pro Českou republiku s podporou eDokladů a NIA autentifikace.">
+    
+    <!-- Favicons -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M8 12L16 8L24 12V20L16 24L8 20V12Z' stroke='white' stroke-width='2' fill='none'/><circle cx='16' cy='16' r='3' fill='white'/></svg>">
+    
+    <!-- Modern CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1d4ed8;
+            --secondary-gray: #64748b;
+            --light-gray: #f8fafc;
+            --dark-gray: #1e293b;
+            --success-green: #059669;
+            --warning-orange: #d97706;
+            --error-red: #dc2626;
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background: var(--light-gray);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav {
+            padding: 1rem 0;
+        }
+        
+        .nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo svg {
+            width: 32px;
+            height: 32px;
+        }
+        
+        .brand-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-gray);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-bg);
+            color: white;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='m36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            opacity: 0.1;
+        }
+        
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .development-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .badge-text {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: var(--primary-blue);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .test-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--warning-orange);
+        }
+        
+        .notice-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .notice-content {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .security-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .security-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .security-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--secondary-gray);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+        
+        .feature-card p {
+            color: var(--secondary-gray);
+            line-height: 1.6;
+        }
+        
+        /* Testing Section */
+        .testing {
+            padding: 5rem 0;
+            background: var(--light-gray);
+        }
+        
+        .testing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .testing-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+        }
+        
+        .testing-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testing-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--success-green);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .testing-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: color 0.2s;
+        }
+        
+        .testing-link:hover {
+            color: var(--primary-blue-dark);
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        
+        .status-badge.sandbox {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-badge.testing {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        
+        .testing-requirements {
+            margin-top: 3rem;
+        }
+        
+        .testing-requirements h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .requirement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .requirement-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        /* Development Section */
+        .development {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .development-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .development-card {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .progress-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .progress-circle.completed {
+            background: var(--success-green);
+            color: white;
+        }
+        
+        .progress-circle.in-progress {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .progress-circle.pending {
+            background: var(--secondary-gray);
+            color: white;
+        }
+        
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .card-content h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-content p {
+            color: var(--secondary-gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .status {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+        }
+        
+        .status.completed {
+            background: #d1fae5;
+            color: var(--success-green);
+        }
+        
+        .status.in-progress {
+            background: #dbeafe;
+            color: var(--primary-blue);
+        }
+        
+        .status.pending {
+            background: #f1f5f9;
+            color: var(--secondary-gray);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-brand h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-brand p {
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .security-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .hidden { display: none; }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="container">
+                <div class="nav-brand">
+                    <div class="logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="32" height="32" rx="8" fill="#2563eb"/>
+                            <path d="M8 12L16 8L24 12V20L16 24L8 20V12Z" stroke="white" stroke-width="2" fill="none"/>
+                            <circle cx="16" cy="16" r="3" fill="white"/>
+                        </svg>
+                    </div>
+                    <span class="brand-text">Český volební systém</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="#features">Vlastnosti</a>
+                    <a href="#testing">Testování</a>
+                    <a href="#development">Vývoj</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="development-badge">
+                    <span class="badge">🚧 Ve vývoji</span>
+                    <span class="badge-text">Připravujeme budoucnost českých voleb</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Digitální demokracie<br>
+                    <span class="gradient-text">nové generace</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Moderní, kryptograficky zabezpečený volební systém pro Českou republiku. 
+                    Postaveno na nejnovějších bezpečnostních standardech s integrací eDokladů a NIA autentifikace.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="https://test.voting.cz" class="btn-primary" target="_blank">
+                        Testovací prostředí
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </a>
+                    <a href="#development" class="btn-secondary">
+                        Sledovat pokrok
+                    </a>
+                </div>
+                
+                <div class="test-notice">
+                    <div class="notice-icon">⚠️</div>
+                    <div class="notice-content">
+                        <strong>Vývojová fáze:</strong> Systém je v aktivním vývoji. 
+                        Testovací prostředí vyžaduje speciální přístupové oprávnění pro NIA a eDoklady sandbox.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="security-grid">
+                    <div class="security-item">
+                        <div class="security-icon">🔐</div>
+                        <span>Ed25519 + Blake3</span>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-icon">🏛️</div>
+                        <span>NIA integrace</span>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-icon">📱</div>
+                        <span>eDoklady podpora</span>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-icon">⚡</div>
+                        <span>Async Rust</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Klíčové vlastnosti</h2>
+                <p>Systém navržený pro nejvyšší bezpečnostní standardy a soulad s českým volebním zákonem</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3>Kryptografická bezpečnost</h3>
+                    <p>Ed25519 digitální podpisy a Blake3 hashovací algoritmy zajišťují bankovní úroveň bezpečnosti pro každý hlas s automatickou anonymizací voličů.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/>
+                        </svg>
+                    </div>
+                    <h3>NIA a eDoklady integrace</h3>
+                    <p>Plná integrace s Národní identitní autoritou a eDoklady pro bezpečnou autentifikaci voličů na úrovni eIDAS Substantial.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3>Vysoký výkon</h3>
+                    <p>Asynchronní Rust architektura s Redis session managementem optimalizovaná pro vysoké zatížení během volebního dne.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3>Kompletní audit trail</h3>
+                    <p>Úplný záznam volebního procesu pro České volební komise s 7-letní retencí dat podle GDPR a českého volebního zákona.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Legislativní soulad</h3>
+                    <p>Plné dodržování zákona č. 247/1995 Sb. o volbách, GDPR, eIDAS nařízení a zákona o kybernetické bezpečnosti.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10l.94 2.82a1 1 0 01-.94 1.18H7a1 1 0 01-.94-1.18L7 4zM5 8v12a2 2 0 002 2h10a2 2 0 002-2V8M9 12h6"/>
+                        </svg>
+                    </div>
+                    <h3>D'Hondt metoda</h3>
+                    <p>Přesné výpočty poměrného zastoupení podle D'Hondtovy metody s podporou preferenčního hlasování pro všechny typy českých voleb.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testing Section -->
+    <section id="testing" class="testing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Testovací prostředí</h2>
+                <p>Aktivní integrace s NIA a eDoklady sandbox prostředím</p>
+            </div>
+            
+            <div class="testing-grid">
+                <div class="testing-card">
+                    <div class="testing-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3>test.voting.cz</h3>
+                    <p>Hlavní testovací instance s plnou funkcionalitou volebního systému a NIA integrací</p>
+                    <a href="https://test.voting.cz" target="_blank" class="testing-link">
+                        Přejít na testování
+                        <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="testing-card">
+                    <div class="testing-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h3>NIA Sandbox</h3>
+                    <p>Testování s Národní identitní autoritou pro ověření eIDAS Substantial autentifikace</p>
+                    <div class="status-badge sandbox">Čeká se na přístup</div>
+                </div>
+                
+                <div class="testing-card">
+                    <div class="testing-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3>eDoklady API</h3>
+                    <p>Struktury a endpointy připravené pro testovací API eDokladů</p>
+                    <div class="status-badge sandbox">Čeká na testování</div>
+                </div>
+            </div>
+            
+            <div class="testing-requirements">
+                <h3>Požadavky pro testovací přístup</h3>
+                <div class="requirements-grid">
+                    <div class="requirement-item">
+                        <div class="requirement-icon">📋</div>
+                        <div>
+                            <h4>NIA přístup</h4>
+                            <p>Žádost do datové schránky DIA (yukd8p7) pro testovací prostředí</p>
+                        </div>
+                    </div>
+                    <div class="requirement-item">
+                        <div class="requirement-icon">🔐</div>
+                        <div>
+                            <h4>SAML 2.0 konfigurace</h4>
+                            <p>Šifrovací certifikáty a ACS endpoints pro bezpečnou komunikaci</p>
+                        </div>
+                    </div>
+                    <div class="requirement-item">
+                        <div class="requirement-icon">📱</div>
+                        <div>
+                            <h4>eDoklady sandbox</h4>
+                            <p>Přístup k testovacímu API pro validaci autentifikačních toků</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Section -->
+    <section id="development" class="development">
+        <div class="container">
+            <div class="section-header">
+                <h2>Aktuální stav vývoje</h2>
+                <p>Transparentní přehled implementace a připravovaných funkcionalit</p>
+            </div>
+            
+            <div class="development-grid">
+                <div class="development-card">
+                    <div class="progress-indicator">
+                        <div class="progress-circle completed">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Kryptografické základy</h3>
+                        <p>Ed25519 podpisy, Blake3 hashe, secure memory management</p>
+                        <div class="status completed">Dokončeno</div>
+                    </div>
+                </div>
+                
+                <div class="development-card">
+                    <div class="progress-indicator">
+                        <div class="progress-circle in-progress">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>eDoklady integrace</h3>
+                        <p>Server flow s Virtual Service Counter implementací</p>
+                        <div class="status in-progress">Netestováno</div>
+                    </div>
+                </div>
+                
+                <div class="development-card">
+                    <div class="progress-indicator">
+                        <div class="progress-circle in-progress">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>NIA integrace</h3>
+                        <p>SAML 2.0 endpoints a ROB atributy pro voliče</p>
+                        <div class="status in-progress">Čeká na přístup</div>
+                    </div>
+                </div>
+                
+                <div class="development-card">
+                    <div class="progress-indicator">
+                        <div class="progress-circle pending">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Produkční nasazení</h3>
+                        <p>Zátěžové testy a ověření v reálném volebním prostředí</p>
+                        <div class="status pending">Naplánováno</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="32" height="32" rx="8" fill="#2563eb"/>
+                                <path d="M8 12L16 8L24 12V20L16 24L8 20V12Z" stroke="white" stroke-width="2" fill="none"/>
+                                <circle cx="16" cy="16" r="3" fill="white"/>
+                            </svg>
+                        </div>
+                        <h3>Český volební systém</h3>
+                        <p>Digitální demokracie pro 21. století</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Testovací prostředí</h4>
+                    <ul>
+                        <li><a href="https://test.voting.cz" target="_blank">test.voting.cz</a></li>
+                        <li><a href="https://test.voting.cz/docs" target="_blank">API dokumentace</a></li>
+                        <li><a href="https://test.voting.cz/status" target="_blank">Status page</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Integrace</h4>
+                    <ul>
+                        <li>NIA Sandbox API</li>
+                        <li>eDoklady Testing API</li>
+                        <li>Czech Election Commission</li>
+                        <li>RÚIAN Address Registry</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legislativní soulad</h4>
+                    <ul>
+                        <li>Zákon č. 247/1995 Sb. o volbách</li>
+                        <li>GDPR (EU 2016/679)</li>
+                        <li>eIDAS nařízení (EU 910/2014)</li>
+                        <li>Zákon o kybernetické bezpečnosti</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Český elektronický volební systém. Ve vývoji.</p>
+                <div class="footer-links">
+                    <a href="#">Ochrana soukromí</a>
+                    <a href="#">Podmínky testování</a>
+                    <a href="#">Bezpečnostní politika</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        // Add click handlers for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 1px 3px 0 rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
